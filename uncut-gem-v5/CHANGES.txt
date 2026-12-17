@@ -1,0 +1,18 @@
+uncut-gem-v5: wide-sweep version of the Uncut Gem firmware
+(original: QuantumVillage/UncutGem, AGPL-3.0, see LICENSE.txt)
+
+Sweep: 512 steps of 0.25 MHz, 2806.00 to 2933.75 MHz (v3 is 256 steps of 0.125 MHz,
+2854.000 to 2885.875 MHz). The range is four times wider, +/-64 MHz around 2870 MHz, enough
+for fields up to about 2.3 mT along an NV axis. A sweep takes about 8.5 seconds, twice v3.
+
+sweep_array.h  - replaced. Contains only the new 512-step table. Assumes a 25 MHz reference
+                 crystal on the ADF4351 board.
+adf4350.cpp, adf4350.h - unchanged from v3.
+uncut-gem-v5.ino - same as v3 with the sweep constants changed (SWEEP_STEPS, SWEEP_START_MHZ,
+                 SWEEP_STEP_MHZ) and the distances that are counted in steps rescaled so they
+                 mean the same number of MHz as in v3. The screen is 128 pixels wide, so each
+                 column shows the average of four steps (1 MHz per column).
+tools/save_sweeps.py - unchanged. Each saved sweep now has 512 rows.
+
+The gap and field read-out still measures the two tallest peaks. With a magnet strong enough
+to show more than two peaks, that number is not the field; use the saved sweeps instead.
